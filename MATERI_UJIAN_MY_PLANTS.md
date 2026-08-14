@@ -251,3 +251,465 @@ Aplikasi ini menunjukkan penggunaan:
 - Image picker.
 - UI daftar data.
 - Detail data dan riwayat pertumbuhan.
+
+## 13. Letak File Source Code
+
+Bagian ini menjelaskan lokasi file source code yang digunakan untuk setiap fitur utama aplikasi.
+
+### Main Application
+
+File:
+
+```text
+lib/main.dart
+```
+
+Fungsi:
+
+- Menjalankan aplikasi.
+- Menginisialisasi database sebelum aplikasi dibuka.
+- Mengatur tema aplikasi.
+- Menentukan halaman pertama aplikasi, yaitu halaman Login.
+
+### Login
+
+File:
+
+```text
+lib/pages/login.dart
+```
+
+Fungsi:
+
+- Menampilkan halaman login.
+- Mengambil input username dan password.
+- Validasi input kosong.
+- Memanggil fungsi login dari database.
+- Mengarahkan user ke halaman Home jika login berhasil.
+
+Fungsi database yang digunakan:
+
+```text
+DatabaseHelper.instance.loginUser()
+```
+
+Lokasi fungsi database:
+
+```text
+lib/database/database_helper.dart
+```
+
+### Register
+
+File:
+
+```text
+lib/pages/register.dart
+```
+
+Fungsi:
+
+- Menampilkan halaman register.
+- Mengambil input username, password, dan konfirmasi password.
+- Validasi username dan password.
+- Mengecek apakah username sudah digunakan.
+- Menyimpan data user baru ke SQLite.
+
+Fungsi database yang digunakan:
+
+```text
+DatabaseHelper.instance.usernameExists()
+DatabaseHelper.instance.insertUser()
+```
+
+Lokasi fungsi database:
+
+```text
+lib/database/database_helper.dart
+```
+
+### Halaman Daftar Data Tanaman
+
+File:
+
+```text
+lib/pages/home.dart
+```
+
+Fungsi:
+
+- Menampilkan daftar tanaman milik user yang sedang login.
+- Menampilkan empty state jika belum ada tanaman.
+- Menampilkan card tanaman jika data sudah tersedia.
+- Menyediakan menu Detail, Edit, Hapus.
+- Menyediakan tombol tambah tanaman.
+- Menyediakan tombol logout.
+
+Fungsi database yang digunakan:
+
+```text
+DatabaseHelper.instance.getPlants()
+DatabaseHelper.instance.deletePlant()
+```
+
+Lokasi fungsi database:
+
+```text
+lib/database/database_helper.dart
+```
+
+### Tambah Data Tanaman
+
+File:
+
+```text
+lib/pages/add_plant.dart
+```
+
+Fungsi:
+
+- Menampilkan form tambah tanaman.
+- Menyimpan data tanaman baru.
+- Menyediakan pilihan kategori tanaman.
+- Menyediakan input umur tanaman dalam bulan.
+- Menyediakan fitur referensi gambar dari internet.
+- Menyediakan fitur upload gambar dari galeri.
+
+Fungsi database yang digunakan:
+
+```text
+DatabaseHelper.instance.insertPlant()
+```
+
+Lokasi fungsi database:
+
+```text
+lib/database/database_helper.dart
+```
+
+### Edit Data Tanaman
+
+File:
+
+```text
+lib/pages/edit_plant.dart
+```
+
+Fungsi:
+
+- Menampilkan form edit tanaman.
+- Mengisi form dengan data tanaman yang sudah ada.
+- Mengubah data tanaman.
+- Mengubah kategori tanaman.
+- Mengubah gambar tanaman melalui URL atau galeri.
+
+Fungsi database yang digunakan:
+
+```text
+DatabaseHelper.instance.updatePlant()
+```
+
+Lokasi fungsi database:
+
+```text
+lib/database/database_helper.dart
+```
+
+### Detail Tanaman dan Riwayat Pertumbuhan
+
+File:
+
+```text
+lib/pages/plant_detail.dart
+```
+
+Fungsi:
+
+- Menampilkan detail tanaman.
+- Menampilkan tips dan trik perawatan.
+- Menambahkan catatan pertumbuhan tanaman.
+- Menampilkan riwayat pertumbuhan tanaman.
+- Menghapus catatan pertumbuhan.
+- Mengupdate tinggi utama tanaman saat catatan pertumbuhan baru disimpan.
+
+Fungsi database yang digunakan:
+
+```text
+DatabaseHelper.instance.getGrowthRecords()
+DatabaseHelper.instance.insertGrowthRecord()
+DatabaseHelper.instance.deleteGrowthRecord()
+DatabaseHelper.instance.updatePlant()
+```
+
+Lokasi fungsi database:
+
+```text
+lib/database/database_helper.dart
+```
+
+### Database SQLite
+
+File:
+
+```text
+lib/database/database_helper.dart
+```
+
+Fungsi:
+
+- Membuat dan membuka database SQLite.
+- Membuat tabel `users`.
+- Membuat tabel `plants`.
+- Membuat tabel `growth_records`.
+- Menyediakan fungsi CRUD user.
+- Menyediakan fungsi CRUD tanaman.
+- Menyediakan fungsi CRUD riwayat pertumbuhan.
+
+Tabel yang dibuat:
+
+```text
+users
+plants
+growth_records
+```
+
+### Model User
+
+File:
+
+```text
+lib/models/user.dart
+```
+
+Fungsi:
+
+- Menyimpan struktur data user.
+- Mengubah data user menjadi Map agar bisa disimpan ke SQLite.
+- Mengubah data dari SQLite menjadi object User.
+
+### Model Tanaman
+
+File:
+
+```text
+lib/models/plant.dart
+```
+
+Fungsi:
+
+- Menyimpan struktur data tanaman.
+- Data yang disimpan meliputi nama, kategori, umur dalam bulan, tinggi, lokasi, deskripsi, dan gambar.
+- Mengubah object Plant menjadi Map agar bisa disimpan ke SQLite.
+
+### Model Riwayat Pertumbuhan
+
+File:
+
+```text
+lib/models/growth_record.dart
+```
+
+Fungsi:
+
+- Menyimpan struktur data catatan pertumbuhan.
+- Data yang disimpan meliputi tanggal, tinggi, jumlah daun, catatan, dan gambar.
+- Mengubah object GrowthRecord menjadi Map.
+- Mengubah data SQLite menjadi object GrowthRecord.
+
+### Kategori Tanaman
+
+File:
+
+```text
+lib/constants/plant_categories.dart
+```
+
+Fungsi:
+
+- Menyimpan daftar kategori tanaman yang bisa dipilih user.
+- Kategori yang tersedia:
+  - Tanaman Hias.
+  - Tanaman Obat.
+  - Tanaman Buah & Sayur.
+
+File ini digunakan pada:
+
+```text
+lib/pages/add_plant.dart
+lib/pages/edit_plant.dart
+lib/services/plant_tip_service.dart
+```
+
+### Public API Gambar Tanaman
+
+File:
+
+```text
+lib/services/plant_image_service.dart
+```
+
+Fungsi:
+
+- Menghubungkan aplikasi dengan Wikimedia/Wikipedia Public API.
+- Mencari artikel tanaman berdasarkan nama tanaman.
+- Mengambil gambar thumbnail dari artikel yang ditemukan.
+- Mengembalikan URL gambar untuk dimasukkan ke field URL Gambar.
+
+API yang digunakan:
+
+```text
+MediaWiki Search API
+Wikimedia REST Page Summary API
+```
+
+File ini dipakai pada:
+
+```text
+lib/pages/add_plant.dart
+lib/pages/edit_plant.dart
+lib/pages/plant_detail.dart
+```
+
+### Tips dan Trik Perawatan
+
+File:
+
+```text
+lib/services/plant_tip_service.dart
+```
+
+Fungsi:
+
+- Memberikan tips perawatan berdasarkan nama tanaman.
+- Jika nama tanaman tidak dikenali, tips diberikan berdasarkan kategori tanaman.
+- Tips ditampilkan di halaman detail tanaman dengan ikon lampu.
+
+File tampilan tips:
+
+```text
+lib/pages/plant_detail.dart
+```
+
+### Gambar Tanaman
+
+File:
+
+```text
+lib/widgets/plant_photo.dart
+```
+
+Fungsi:
+
+- Menampilkan gambar tanaman dari URL internet.
+- Menampilkan gambar tanaman dari file lokal hasil upload galeri.
+- Menampilkan gambar default jika URL kosong atau gambar gagal dimuat.
+
+File ini digunakan pada:
+
+```text
+lib/pages/home.dart
+lib/pages/plant_detail.dart
+```
+
+### Upload Gambar dari Galeri
+
+File:
+
+```text
+lib/pages/add_plant.dart
+lib/pages/edit_plant.dart
+lib/pages/plant_detail.dart
+```
+
+Package yang digunakan:
+
+```text
+image_picker
+path_provider
+```
+
+Fungsi:
+
+- `image_picker` digunakan untuk memilih gambar dari galeri.
+- `path_provider` digunakan untuk mendapatkan folder penyimpanan aplikasi.
+- Gambar yang dipilih disalin ke folder aplikasi agar lebih aman daripada menyimpan path cache.
+
+### Logo Aplikasi
+
+Asset:
+
+```text
+assets/images/app_icon.png
+```
+
+Fungsi:
+
+- Digunakan sebagai logo pada halaman Login.
+- Digunakan sebagai logo pada halaman Register.
+
+File yang memakai asset ini:
+
+```text
+lib/pages/login.dart
+lib/pages/register.dart
+```
+
+Launcher icon Android:
+
+```text
+android/app/src/main/res/mipmap-mdpi/ic_launcher.png
+android/app/src/main/res/mipmap-hdpi/ic_launcher.png
+android/app/src/main/res/mipmap-xhdpi/ic_launcher.png
+android/app/src/main/res/mipmap-xxhdpi/ic_launcher.png
+android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png
+```
+
+Konfigurasi asset:
+
+```text
+pubspec.yaml
+```
+
+### Konfigurasi Dependency
+
+File:
+
+```text
+pubspec.yaml
+```
+
+Fungsi:
+
+- Menyimpan daftar package yang digunakan aplikasi.
+- Menentukan asset yang digunakan aplikasi.
+
+Package utama:
+
+```text
+sqflite
+path
+http
+image_picker
+path_provider
+cupertino_icons
+```
+
+### Konfigurasi Android
+
+File:
+
+```text
+android/app/build.gradle
+android/build.gradle
+android/settings.gradle
+android/gradle.properties
+android/app/src/main/AndroidManifest.xml
+```
+
+Fungsi:
+
+- Mengatur konfigurasi build Android.
+- Mengatur compile SDK.
+- Mengatur dependency Gradle dan Kotlin.
+- Mengatur permission Android seperti internet dan akses gambar.
+- Mengatur launcher icon aplikasi.
